@@ -11,6 +11,12 @@ const privateHeaders = [
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "**.ytimg.com" },
+      { protocol: "https", hostname: "**.cdninstagram.com" },
+    ],
+  },
 
   async redirects() {
     return [
